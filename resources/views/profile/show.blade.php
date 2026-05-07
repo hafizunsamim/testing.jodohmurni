@@ -80,6 +80,24 @@
     @endif
 
     <!-- =========================
+         FAQ (ACTIVE + HYPE sahaja) - letak atas langganan
+         ========================= -->
+    @if(($user->isActive() ?? false) || ($user->isHype() ?? false))
+        <div class="about-box">
+            <p class="issAbout-me" data-translate="profile_faq_title">Soalan lazim</p>
+
+            <div class="p-3 border rounded-3 bg-white">
+                <div class="text-muted small mb-2" data-translate="profile_faq_desc">
+                    Klik untuk baca soalan dan jawapan berkaitan monogami/poligami.
+                </div>
+                <a href="{{ route('profile.faq') }}" class="btn btn-outline-primary w-100">
+                    <span data-translate="profile_faq_cta">Buka Soalan Lazim</span>
+                </a>
+            </div>
+        </div>
+    @endif
+
+    <!-- =========================
          SUBSCRIPTION
          ========================= -->
     <div class="about-box">

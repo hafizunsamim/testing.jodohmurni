@@ -24,6 +24,7 @@ use App\Http\Controllers\PublicAffiliateController;
 use App\Http\Controllers\ExternalAffiliateAuthController;
 use App\Http\Controllers\ExternalAffiliateDashboardController;
 use App\Http\Controllers\ExternalAffiliatePasswordController;
+use App\Http\Controllers\RelationshipQnaController;
 
 /*
 |--------------------------------------------------------------------------
@@ -151,6 +152,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::get('/profile/soalan-lazim', [RelationshipQnaController::class, 'index'])->name('profile.faq');
 
     Route::get('/candidates/{user}', [CandidateController::class, 'show'])->name('candidates.show');
 
