@@ -27,7 +27,7 @@
   @if(request()->routeIs('landing'))
   <link rel="stylesheet" type="text/css" href="{{ asset('css/landing.css') }}?v={{ time() }}">
 @endif
-  @if(request()->routeIs('onboarding.*') || request()->routeIs('register') || request()->routeIs('login') || request()->routeIs('keahlian.info') || request()->routeIs('affiliate.public') || request()->routeIs('affiliate.external.dashboard'))
+  @if(request()->routeIs('onboarding.*') || request()->routeIs('register') || request()->routeIs('login') || request()->routeIs('keahlian.info') || request()->routeIs('helpdesk.*') || request()->routeIs('affiliate.public') || request()->routeIs('affiliate.external.dashboard'))
   <link rel="stylesheet" type="text/css" href="{{ asset('css/onboarding.css') }}?v={{ time() }}">
   @endif
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -45,6 +45,7 @@
   @elseif(request()->routeIs('landing')) data-page="landing"
   @elseif(request()->routeIs('login')) data-page="login"
   @elseif(request()->routeIs('keahlian.info')) data-page="keahlian"
+  @elseif(request()->routeIs('helpdesk.*')) data-page="helpdesk"
   @elseif(request()->routeIs('affiliate.public') || request()->routeIs('affiliate.external.dashboard')) data-page="affiliate"
   @endif
 >
@@ -158,6 +159,7 @@
           </div>
         </div>
         <a href="{{ route('keahlian.info') }}" class="menu-item" data-translate="nav_membership">{{ \App\Support\JmI18n::t('nav_membership', fallback: 'Keahlian') }}</a>
+        <a href="{{ route('helpdesk.index') }}" class="menu-item" data-translate="nav_helpdesk">{{ \App\Support\JmI18n::t('nav_helpdesk', fallback: 'Helpdesk') }}</a>
       </div>
     </div>
   </div>
@@ -228,6 +230,7 @@
 
   @if (!request()->routeIs('landing')
       && !request()->routeIs('keahlian.info')
+      && !request()->routeIs('helpdesk.*')
       && !request()->routeIs('membership.education')
       && !request()->routeIs('affiliate.public')
       && !request()->routeIs('affiliate.external.dashboard'))

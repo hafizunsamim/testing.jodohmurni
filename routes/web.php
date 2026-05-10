@@ -25,6 +25,7 @@ use App\Http\Controllers\ExternalAffiliateAuthController;
 use App\Http\Controllers\ExternalAffiliateDashboardController;
 use App\Http\Controllers\ExternalAffiliatePasswordController;
 use App\Http\Controllers\RelationshipQnaController;
+use App\Http\Controllers\HelpdeskController;
 
 /*
 |--------------------------------------------------------------------------
@@ -107,6 +108,18 @@ Route::view('/privacy', 'legal.privacy')->name('privacy');
 
 // Keahlian (perbandingan LITE / ACTIVE / GRADUATE / HYPE) – boleh akses tanpa login
 Route::get('/keahlian', [MembershipController::class, 'info'])->name('keahlian.info');
+
+// Helpdesk
+Route::get('/helpdesk', [HelpdeskController::class, 'index'])->name('helpdesk.index');
+Route::post('/helpdesk', [HelpdeskController::class, 'store'])->name('helpdesk.store');
+Route::post('/helpdesk/lookup', [HelpdeskController::class, 'lookup'])
+    ->middleware('throttle:30,1')
+    ->name('helpdesk.lookup');
+Route::get('/helpdesk/ticket/{ticket}', [HelpdeskController::class, 'show'])->name('helpdesk.ticket.show');
+Route::post('/helpdesk/ticket/{ticket}/reply', [HelpdeskController::class, 'storeReply'])->name('helpdesk.ticket.reply');
+Route::middleware('throttle:60,1')->group(function () {
+    Route::get('/helpdesk/members/search', [HelpdeskController::class, 'searchMembers'])->name('helpdesk.members.search');
+});
 
 /*
 |--------------------------------------------------------------------------

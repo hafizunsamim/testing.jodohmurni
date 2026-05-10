@@ -1,5 +1,6 @@
         @if (!request()->routeIs('landing')
             && !request()->routeIs('keahlian.info')
+            && !request()->routeIs('helpdesk.*')
             && !request()->routeIs('membership.education')
             && !request()->routeIs('affiliate.public')
             && !request()->routeIs('affiliate.external.dashboard'))
