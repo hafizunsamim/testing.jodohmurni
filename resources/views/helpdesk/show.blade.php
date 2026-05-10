@@ -103,8 +103,14 @@
           @if ($item['attachment_models']->isNotEmpty())
             <ul class="helpdesk-attach-list mb-0 mt-2">
               @foreach ($item['attachment_models'] as $att)
+                @php
+                  $attachBase = $item['attachment_storage_base'] ?? null;
+                  $attachUrl = $attachBase
+                    ? rtrim($attachBase, '/') . '/storage/' . $att->path
+                    : asset('storage/' . $att->path);
+                @endphp
                 <li>
-                  <a href="{{ asset('storage/' . $att->path) }}" target="_blank" rel="noopener noreferrer">{{ $att->original_name ?: basename($att->path) }}</a>
+                  <a href="{{ $attachUrl }}" target="_blank" rel="noopener noreferrer">{{ $att->original_name ?: basename($att->path) }}</a>
                 </li>
               @endforeach
             </ul>

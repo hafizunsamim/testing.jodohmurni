@@ -35,4 +35,15 @@ return [
         ],
     ],
 
+    /*
+    | URL awam app admin (pentadbiran). Lampiran balasan staff disimpan di stor admin;
+    | app ahli perlu pautan ke host ini untuk /storage/helpdesk-attachments/...
+    */
+    'admin_app' => [
+        'attachment_base_url' => rtrim((string) env(
+            'HELPDESK_ADMIN_ATTACHMENT_BASE_URL',
+            env('ADMIN_APP_URL', '')
+        ), '/'),
+    ],
+
 ];

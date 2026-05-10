@@ -125,10 +125,12 @@ class HelpdeskController extends Controller
     }
 
     /**
-     * @return list<array{kind: string, at: \Illuminate\Support\Carbon, actor: string, body: string, attachment_models: \Illuminate\Database\Eloquent\Collection, escalation_target: ?string}>
+     * @return list<array{kind: string, at: \Illuminate\Support\Carbon, actor: string, body: string, attachment_models: \Illuminate\Database\Eloquent\Collection, escalation_target: ?string, attachment_storage_base: ?string}>
      */
     private function buildTimeline(HelpdeskTicket $ticket): array
     {
+        $adminAttachmentBase = $this->adminAttachmentPublicBase();
+
         $items = [];
 
         $items[] = [
@@ -138,9 +140,18 @@ class HelpdeskController extends Controller
             'body' => $ticket->description,
             'attachment_models' => $ticket->attachments,
             'escalation_target' => null,
+            'attachment_storage_base' => null,
         ];
 
         foreach ($ticket->replies->sortBy('created_at') as $reply) {
+            $storageBase = null;
+            if (in_array($reply->event_kind, [
+                HelpdeskTicketReply::KIND_STAFF_REPLY,
+                HelpdeskTicketReply::KIND_ESCALATION,
+            ], true)) {
+                $storageBase = $adminAttachmentBase;
+            }
+
             $items[] = [
                 'kind' => $reply->event_kind,
                 'at' => $reply->created_at,
@@ -148,6 +159,7 @@ class HelpdeskController extends Controller
                 'body' => $reply->body,
                 'attachment_models' => $reply->attachments,
                 'escalation_target' => $reply->escalation_target_name,
+                'attachment_storage_base' => $storageBase,
             ];
         }
 
@@ -156,6 +168,17 @@ class HelpdeskController extends Controller
         });
 
         return $items;
+    }
+
+    /**
+     * Asas URL untuk /storage/... pada server admin (balasan staff). Null = guna asset() app semasa.
+     */
+    private function adminAttachmentPublicBase(): ?string
+    {
+        $base = (string) config('services.admin_app.attachment_base_url', '');
+        $base = rtrim($base, '/');
+
+        return $base !== '' ? $base : null;
     }
 
     private function normalizeTicketNumber(string $raw): string
